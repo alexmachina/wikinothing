@@ -1,0 +1,12 @@
+{
+  "name": "wikinothing-tuner",
+  "version": "1.0.0",
+  "description": "A basic guitar tuner that runs in the browser.",
+  "private": true,
+  "type": "module",
+  "license": "Unlicense",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test \"test/**/*.test.mjs\""
+  }
+}
