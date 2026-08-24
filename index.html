@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guitar Tuner</title>
+    <meta name="description" content="A chromatic guitar tuner that runs in the browser." />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>🎸</text></svg>"
+    />
+  </head>
+  <body>
+    <main class="tuner">
+      <header class="masthead">
+        <h1>Guitar Tuner</h1>
+        <label class="reference">
+          A<span class="reference-sub">4</span>
+          <input id="reference" type="number" min="415" max="466" step="1" value="440" />
+          Hz
+        </label>
+      </header>
+
+      <section class="readout" id="readout" data-state="idle">
+        <p class="note" aria-live="polite">
+          <span class="note-name" id="note-name">—</span><span class="note-octave" id="note-octave"></span>
+        </p>
+
+        <div
+          class="meter"
+          role="meter"
+          aria-label="Deviation in cents"
+          aria-valuemin="-50"
+          aria-valuemax="50"
+          aria-valuenow="0"
+          id="meter"
+        >
+          <div class="meter-scale" id="meter-scale"></div>
+          <div class="meter-centre"></div>
+          <div class="meter-needle" id="needle"></div>
+        </div>
+
+        <p class="cents">
+          <span class="direction" id="direction-flat" aria-hidden="true">♭ flat</span>
+          <span class="cents-value" id="cents">–</span>
+          <span class="direction" id="direction-sharp" aria-hidden="true">sharp ♯</span>
+        </p>
+
+        <p class="frequency">
+          <span id="frequency">—</span>
+          <span class="frequency-target" id="frequency-target"></span>
+        </p>
+      </section>
+
+      <ol class="strings" id="strings" aria-label="Standard tuning"></ol>
+
+      <div class="controls">
+        <button id="toggle" class="primary" type="button">Start tuning</button>
+        <label class="mode">
+          <input id="snap" type="checkbox" checked />
+          Snap to the nearest open string
+        </label>
+      </div>
+
+      <p class="status" id="status" role="status">
+        Needs microphone access. Play one string at a time.
+      </p>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
